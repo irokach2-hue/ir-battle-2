@@ -1,0 +1,23 @@
+{
+  "name": "ir-battle",
+  "version": "1.0.0",
+  "description": "משחק אסטרטגיה טקטי בזמן אמת - Tactical Real-Time Strategy Game",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "game",
+    "strategy",
+    "canvas",
+    "javascript",
+    "tower-defense",
+    "real-time-strategy"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.x"
+  }
+}

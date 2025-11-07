@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>IR-Battle - משחק אסטרטגיה טקטי</title>
+    <meta name="description" content="משחק אסטרטגיה בזמן אמת. לכדו מגדלים, פרסו יחידות והביסו את האויב!">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- Header / HUD -->
+        <div id="hud">
+            <div class="hud-section">
+                <h1>🏰 IR-Battle</h1>
+            </div>
+            <div class="hud-section">
+                <div class="resource-display">
+                    <span class="label">משאבים:</span>
+                    <span id="player-resources" class="value">100</span>
+                </div>
+                <div class="towers-display">
+                    <span class="label">מגדלים שלך:</span>
+                    <span id="player-towers" class="value">0</span>
+                </div>
+            </div>
+            <div class="hud-section">
+                <button id="pause-btn" class="btn">⏸ השהה</button>
+                <button id="restart-btn" class="btn">🔄 התחל מחדש</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Tower Info Panel (shows when tower selected) -->
+        <div id="tower-info" class="panel hidden">
+            <h3 id="tower-name">מגדל</h3>
+            <div class="info-row">
+                <span class="label">יחידות:</span>
+                <span id="tower-units" class="value">0</span>
+            </div>
+            <div class="info-row">
+                <span class="label">קבוצה:</span>
+                <span id="tower-team" class="value">ניטרלי</span>
+            </div>
+            <div class="info-row">
+                <span class="label">דרגה:</span>
+                <span id="tower-tier" class="value">1</span>
+            </div>
+            <button id="upgrade-btn" class="btn btn-primary hidden">
+                ⬆ שדרג (<span id="upgrade-cost">100</span>)
+            </button>
+        </div>
+
+        <!-- Instructions Panel -->
+        <div id="instructions" class="panel">
+            <h3>🎮 הוראות</h3>
+            <ul class="desktop-only">
+                <li><strong>לחיצה שמאלית</strong> - בחר מגדל ירוק</li>
+                <li><strong>לחיצה ימנית</strong> - שלח יחידות למגדל</li>
+                <li><strong>WASD</strong> - הזז מצלמה</li>
+                <li><strong>גלגלת</strong> - זום</li>
+            </ul>
+            <ul class="mobile-only">
+                <li><strong>הקש על מגדל ירוק</strong> - בחירת מגדל</li>
+                <li><strong>הקש על מגדל אחר</strong> - שליחת יחידות</li>
+                <li><strong>גרור באצבע</strong> - הזזת מצלמה</li>
+                <li><strong>שתי אצבעות</strong> - זום (pinch)</li>
+                <li><strong>השתמש בכפתורים</strong> - בקרות נוספות</li>
+            </ul>
+            <button id="close-instructions" class="btn btn-secondary">הבנתי! 🚀</button>
+        </div>
+
+        <!-- Victory/Defeat Overlay -->
+        <div id="game-over" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="game-over-title">ניצחון!</h2>
+                <p id="game-over-message">כל הכבוד! כבשת את כל המגדלים!</p>
+                <button id="play-again-btn" class="btn btn-large">🎮 שחק שוב</button>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading" class="overlay">
+            <div class="overlay-content">
+                <div class="loader"></div>
+                <h2>טוען את המשחק...</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls Info -->
+    <div id="controls-hint">
+        <p>💡 <strong>טיפ:</strong> לחץ על מגדל ירוק ולאחר מכן על מגדל אחר כדי לשלוח יחידות</p>
+    </div>
+
+    <!-- Mobile Action Hint -->
+    <div id="mobile-action-hint" class="mobile-only hidden">
+        <p id="mobile-hint-text">👆 לחץ על מגדל ירוק לבחירה</p>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="mobile-controls" class="mobile-only">
+        <button class="fullscreen-btn" id="mobile-fullscreen">⛶</button>
+    </div>
+
+    <!-- Game Scripts -->
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/tower.js"></script>
+    <script type="module" src="js/unit.js"></script>
+    <script type="module" src="js/ai.js"></script>
+    <script type="module" src="js/renderer.js"></script>
+    <script type="module" src="js/input.js"></script>
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>IR-Battle Towers - תצוגת מגדלים</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a2350 0%, #0f1630 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .tower-container {
+            text-align: center;
+            color: white;
+        }
+
+        .tower {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tower:hover {
+            transform: scale(1.1);
+        }
+
+        /* Player Tower (Blue) */
+        .tower.player {
+            background: radial-gradient(circle at 30% 30%, #64B5F6, #2196F3, #1565C0);
+            border: 3px solid #0D47A1;
+        }
+
+        /* Enemy Tower (Red) */
+        .tower.enemy {
+            background: radial-gradient(circle at 30% 30%, #FF9999, #F44336, #C62828);
+            border: 3px solid #8B0000;
+        }
+
+        /* Neutral Tower (Gray) */
+        .tower.neutral {
+            background: radial-gradient(circle at 30% 30%, #BDBDBD, #9E9E9E, #616161);
+            border: 3px solid #424242;
+        }
+
+        /* Special Tower Tier 3 (Golden) */
+        .tower.tier3 {
+            background: radial-gradient(circle at 30% 30%, #FFF59D, #FFEB3B, #F9A825);
+            border: 3px solid #F57C00;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 0 0 rgba(255, 235, 59, 0.7); }
+            50% { box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 0 15px rgba(255, 235, 59, 0); }
+            100% { box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 0 0 rgba(255, 235, 59, 0); }
+        }
+
+        .tower-number {
+            font-size: 42px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .tower-id {
+            position: absolute;
+            bottom: 15px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            z-index: 10;
+        }
+
+        .crown {
+            position: absolute;
+            top: -15px;
+            font-size: 24px;
+            z-index: 10;
+        }
+
+        .highlight {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            width: 40px;
+            height: 25px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            filter: blur(8px);
+        }
+
+        .tier-ring {
+            position: absolute;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .tier-ring.ring1 {
+            width: 90px;
+            height: 90px;
+        }
+
+        .tier-ring.ring2 {
+            width: 75px;
+            height: 75px;
+        }
+
+        .label {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #9FA8DA;
+        }
+
+        h1 {
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">⬅ חזרה למשחק</a>
+
+    <h1>🎮 IR-Battle - תצוגת מגדלים</h1>
+
+    <div class="tower-container">
+        <div class="tower player">
+            <div class="highlight"></div>
+            <div class="tower-number">36</div>
+            <div class="tower-id">#1</div>
+        </div>
+        <div class="label">מגדל שחקן (כחול)</div>
+    </div>
+
+    <div class="tower-container">
+        <div class="tower enemy">
+            <div class="highlight"></div>
+            <div class="tower-number">87</div>
+            <div class="tower-id">#3</div>
+        </div>
+        <div class="label">מגדל אויב (אדום)</div>
+    </div>
+
+    <div class="tower-container">
+        <div class="tower neutral">
+            <div class="highlight"></div>
+            <div class="tower-number">15</div>
+            <div class="tower-id">#2</div>
+        </div>
+        <div class="label">מגדל ניטרלי (אפור)</div>
+    </div>
+
+    <div class="tower-container">
+        <div class="tower player">
+            <div class="highlight"></div>
+            <div class="tier-ring ring1"></div>
+            <div class="tower-number">52</div>
+            <div class="tower-id">#4</div>
+        </div>
+        <div class="label">מגדל דרגה 2</div>
+    </div>
+
+    <div class="tower-container">
+        <div class="tower tier3">
+            <div class="crown">👑</div>
+            <div class="highlight"></div>
+            <div class="tier-ring ring1"></div>
+            <div class="tier-ring ring2"></div>
+            <div class="tower-number">41</div>
+            <div class="tower-id">#5</div>
+        </div>
+        <div class="label">מגדל דרגה 3 (מיוחד)</div>
+    </div>
+
+    <div class="tower-container">
+        <div class="tower player" style="opacity: 0.5;">
+            <div class="highlight"></div>
+            <div class="tower-number">8</div>
+            <div class="tower-id">#6</div>
+        </div>
+        <div class="label">מגדל עם יחידות מעטות</div>
+    </div>
+
+    <script>
+        // Add click animation
+        document.querySelectorAll('.tower').forEach(tower => {
+            tower.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
